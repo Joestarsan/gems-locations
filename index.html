@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEM LOCATIONS — Where the GEMs are</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@500;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0d0618;
+            --bg-2: #1a0a30;
+            --violet: #c084fc;
+            --violet-soft: #a78bfa;
+            --violet-dark: #581c87;
+            --line: rgba(167, 139, 250, 0.25);
+            --gold: #fbbf24;
+            --silver: #cbd5e1;
+            --bronze: #d97706;
+        }
+
+        html, body { background: var(--bg); }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Orbitron', sans-serif;
+            color: #e9d5ff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.18), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(88, 28, 135, 0.25), transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(5, 2, 15, 0.85) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        canvas#particles {
+            position: fixed; inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px 100px;
+        }
+
+        /* HERO */
+        .hero { text-align: center; margin-bottom: 50px; }
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+            color: rgba(167, 139, 250, 0.5);
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.4rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--violet);
+            text-shadow:
+                0 0 20px rgba(192, 132, 252, 0.9),
+                0 0 50px rgba(139, 92, 246, 0.5),
+                0 0 100px rgba(88, 28, 135, 0.4);
+            letter-spacing: 4px;
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: pulse 3.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(192,132,252,0.9), 0 0 50px rgba(139,92,246,0.5); color: var(--violet); }
+            50% { text-shadow: 0 0 30px rgba(192,132,252,1), 0 0 70px rgba(139,92,246,0.8), 0 0 120px rgba(88,28,135,0.6); color: #e9d5ff; }
+        }
+        .hero-sub {
+            font-size: clamp(0.7rem, 1.6vw, 0.9rem);
+            color: rgba(192, 132, 252, 0.7);
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 6vw, 80px);
+            flex-wrap: wrap;
+        }
+        .stat {
+            display: flex; flex-direction: column; align-items: center;
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.4), rgba(13, 6, 24, 0.8));
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 28px;
+            backdrop-filter: blur(12px);
+            min-width: 130px;
+        }
+        .stat-value {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            color: var(--violet);
+            text-shadow: 0 0 20px rgba(192, 132, 252, 0.7);
+            font-weight: 900;
+        }
+        .stat-label {
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            color: rgba(167, 139, 250, 0.6);
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(1rem, 2.4vw, 1.4rem);
+            color: rgba(192, 132, 252, 0.85);
+            letter-spacing: 6px;
+            margin-bottom: 24px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+        }
+
+        /* FORM PANEL */
+        .panel {
+            background: linear-gradient(135deg, rgba(30, 10, 60, 0.55), rgba(13, 6, 24, 0.85));
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.15) inset, 0 10px 40px rgba(0, 0, 0, 0.4);
+            padding: 28px;
+            margin-bottom: 50px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 14px;
+            align-items: stretch;
+        }
+        .field {
+            display: flex; flex-direction: column;
+            gap: 6px;
+        }
+        .field label {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: rgba(167, 139, 250, 0.6);
+            text-transform: uppercase;
+        }
+        .input, .select, .btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: rgba(13, 6, 24, 0.7);
+            border: 1px solid var(--line);
+            color: #e9d5ff;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .input:focus, .select:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.35);
+        }
+        .select { appearance: none; cursor: pointer; padding-right: 40px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'><path d='M1 1l6 6 6-6' stroke='%23c084fc' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+        .select option { background: var(--bg-2); color: #e9d5ff; }
+        .btn {
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--violet-dark), #7c3aed);
+            border: 1px solid var(--violet);
+            color: #f5e8ff;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.7);
+            padding: 14px 28px;
+            align-self: end;
+            min-height: 49px;
+        }
+        .btn:hover {
+            box-shadow: 0 0 25px rgba(192, 132, 252, 0.6);
+            transform: translateY(-1px);
+        }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .form-msg {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            min-height: 1.2em;
+            text-align: center;
+        }
+        .form-msg.ok { color: #86efac; text-shadow: 0 0 10px rgba(134, 239, 172, 0.4); }
+        .form-msg.err { color: #fca5a5; text-shadow: 0 0 10px rgba(252, 165, 165, 0.4); }
+        .form-msg.info { color: rgba(192, 132, 252, 0.7); }
+
+        @media (max-width: 700px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .btn { width: 100%; align-self: stretch; }
+        }
+
+        /* MAP */
+        .map-wrap {
+            background: linear-gradient(135deg, rgba(30, 10, 60, 0.55), rgba(13, 6, 24, 0.85));
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.15) inset, 0 10px 40px rgba(0, 0, 0, 0.4);
+            padding: 16px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .map-wrap svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .map-wrap .map-loading {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(192, 132, 252, 0.6);
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+        }
+
+        .map-wrap svg { cursor: grab; touch-action: none; }
+        .map-wrap svg.dragging { cursor: grabbing; }
+
+        .zoom-controls {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 5;
+        }
+        .zoom-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(13, 6, 24, 0.85);
+            border: 1px solid var(--line);
+            color: var(--violet);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+        }
+        .zoom-btn:hover {
+            border-color: var(--violet);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+            color: #f5e8ff;
+        }
+        .zoom-btn:active { transform: scale(0.94); }
+        .zoom-btn.reset { font-size: 0.85rem; }
+        .zoom-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.55rem;
+            letter-spacing: 3px;
+            color: rgba(167, 139, 250, 0.4);
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .country {
+            fill: #1a0a30;
+            stroke: rgba(167, 139, 250, 0.15);
+            stroke-width: 0.4;
+            transition: fill 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+        .country:hover {
+            stroke: var(--violet);
+            stroke-width: 0.8;
+            filter: brightness(1.4);
+        }
+        .country.has-users {
+            cursor: pointer;
+        }
+        .country.selected-self {
+            stroke: var(--gold);
+            stroke-width: 1.2;
+        }
+
+        /* TOOLTIP */
+        .map-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(13, 6, 24, 0.96);
+            border: 1px solid var(--violet);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            color: #e9d5ff;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.55);
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            z-index: 100;
+            min-width: 160px;
+            max-width: 240px;
+        }
+        .map-tooltip.visible { opacity: 1; }
+        .map-tooltip .tt-name {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--violet);
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+        }
+        .map-tooltip .tt-count {
+            color: rgba(192, 132, 252, 0.7);
+            font-size: 0.65rem;
+            letter-spacing: 2.5px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .map-tooltip .tt-users {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(167, 139, 250, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 220px;
+            overflow: hidden;
+        }
+        .map-tooltip .tt-users:empty { display: none; }
+        .map-tooltip .tt-user {
+            font-size: 0.78rem;
+            color: #e9d5ff;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .map-tooltip .tt-user::before {
+            content: '✦';
+            color: var(--violet);
+            margin-right: 6px;
+            opacity: 0.8;
+        }
+        .map-tooltip .tt-more {
+            font-size: 0.65rem;
+            color: rgba(192, 132, 252, 0.55);
+            letter-spacing: 2px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        /* MODAL */
+        .modal-back {
+            position: fixed; inset: 0;
+            background: rgba(5, 2, 15, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-back.visible { display: flex; }
+        .modal {
+            background: linear-gradient(135deg, rgba(30, 10, 60, 0.95), rgba(13, 6, 24, 0.95));
+            border: 1px solid var(--violet);
+            border-radius: 14px;
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.4);
+            max-width: 480px;
+            width: 100%;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-head {
+            padding: 22px 24px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-head .title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.3rem;
+            color: var(--violet);
+            text-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+            letter-spacing: 2px;
+        }
+        .modal-head .close {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--violet);
+            font-size: 1rem;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .modal-head .close:hover { border-color: var(--violet); box-shadow: 0 0 10px rgba(192, 132, 252, 0.4); }
+        .modal-body {
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+        .user-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 24px;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+            transition: background 0.15s ease;
+        }
+        .user-row:last-child { border-bottom: none; }
+        .user-row:hover { background: rgba(139, 92, 246, 0.08); }
+        .user-avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.6), rgba(13, 6, 24, 0.9));
+            border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: 900;
+            color: var(--violet);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .user-nick {
+            font-weight: 700;
+            color: #e9d5ff;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .modal-body .empty {
+            padding: 40px 24px;
+            text-align: center;
+            color: rgba(167, 139, 250, 0.6);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        /* RANKING */
+        .ranking-board {
+            background: linear-gradient(135deg, rgba(30, 10, 60, 0.55), rgba(13, 6, 24, 0.85));
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.15) inset, 0 10px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+        .rank-row {
+            display: grid;
+            grid-template-columns: 70px 1fr auto 110px;
+            align-items: center;
+            gap: 18px;
+            padding: 14px 22px;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+        .rank-row:last-child { border-bottom: none; }
+        .rank-row:hover { background: rgba(139, 92, 246, 0.08); }
+        .rank-num {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: rgba(167, 139, 250, 0.55);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .rank-row.r1 .rank-num { color: var(--gold); text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); }
+        .rank-row.r2 .rank-num { color: var(--silver); text-shadow: 0 0 10px rgba(203, 213, 225, 0.4); }
+        .rank-row.r3 .rank-num { color: var(--bronze); text-shadow: 0 0 10px rgba(217, 119, 6, 0.5); }
+        .rank-country {
+            font-weight: 700;
+            font-size: clamp(0.85rem, 1.8vw, 1rem);
+            color: #e9d5ff;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .bar-wrap {
+            min-width: 90px;
+            height: 6px;
+            background: rgba(167, 139, 250, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--violet-dark), var(--violet));
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .rank-count {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--violet);
+            text-align: right;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
+            letter-spacing: 1px;
+        }
+        .rank-empty {
+            padding: 60px 30px;
+            text-align: center;
+            color: rgba(167, 139, 250, 0.6);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .rank-row {
+                grid-template-columns: 44px 1fr 70px;
+                gap: 12px;
+                padding: 12px 14px;
+            }
+            .bar-wrap { display: none; }
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            color: rgba(167, 139, 250, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <main>
+        <section class="hero">
+            <div class="hero-eyebrow">Worldwide GEMs registry</div>
+            <h1 class="hero-title">GEM LOCATIONS</h1>
+            <div class="hero-sub">— PUT YOUR COUNTRY ON THE MAP —</div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value" id="stat-users">0</div>
+                    <div class="stat-label">GEMs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="stat-countries">0</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="stat-top">—</div>
+                    <div class="stat-label">Top Location</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION -->
+        <h2 class="section-title">✦ JOIN THE MAP ✦</h2>
+        <div class="panel">
+            <form id="join-form" autocomplete="off">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nick-input">Your nickname</label>
+                        <input id="nick-input" class="input" type="text" maxlength="24" placeholder="e.g. PucciFan99" required>
+                    </div>
+                    <div class="field">
+                        <label for="country-select">Your country</label>
+                        <select id="country-select" class="select" required>
+                            <option value="">Loading countries…</option>
+                        </select>
+                    </div>
+                    <button id="submit-btn" type="submit" class="btn" disabled>JOIN</button>
+                </div>
+                <div id="form-msg" class="form-msg info">Loading the world…</div>
+            </form>
+        </div>
+
+        <!-- MAP -->
+        <h2 class="section-title">✦ THE WORLD ✦</h2>
+        <div class="map-wrap" id="map-wrap">
+            <div class="map-loading">Summoning the cartographic ether…</div>
+            <div class="zoom-controls" id="zoom-controls" style="display:none">
+                <button type="button" class="zoom-btn" id="zoom-in" title="Zoom in">+</button>
+                <button type="button" class="zoom-btn" id="zoom-out" title="Zoom out">−</button>
+                <button type="button" class="zoom-btn reset" id="zoom-reset" title="Reset view">⟲</button>
+            </div>
+            <div class="zoom-hint" id="zoom-hint" style="display:none">scroll · drag · pinch</div>
+        </div>
+
+        <!-- RANKING -->
+        <h2 class="section-title">✦ TOP GEM LOCATIONS ✦</h2>
+        <div class="ranking-board" id="ranking-board">
+            <div class="rank-empty">No GEMs yet — be the first to plant a flag.</div>
+        </div>
+
+        <div class="footer">made by the GEM with the biggest AURA — Joestar</div>
+    </main>
+
+    <!-- TOOLTIP -->
+    <div id="map-tooltip" class="map-tooltip">
+        <div class="tt-name"></div>
+        <div class="tt-count"></div>
+        <div class="tt-users"></div>
+        <div class="tt-more"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal-back" class="modal-back">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="title" id="modal-title">Country</div>
+                <button class="close" id="modal-close" type="button">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script>
+    (() => {
+        // ============ PARTICLES ============
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        function initParticles() {
+            const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 22000));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.6 + 0.4,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                a: Math.random() * 0.5 + 0.2,
+            }));
+        }
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(192, 132, 252, ${p.a})`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'rgba(192, 132, 252, 0.8)';
+                ctx.fill();
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        resizeCanvas();
+        initParticles();
+        drawParticles();
+        window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+        // ============ STATE ============
+        const state = {
+            users: [],          // [{nick, country, countryId, ts}]
+            countries: [],      // [{id, name}] from topojson
+            countryById: new Map(),
+            countryByName: new Map(),
+            mapFeatures: null,
+            myNick: localStorage.getItem('gem_my_nick') || '',
+            myCountryId: localStorage.getItem('gem_my_country') || '',
+        };
+
+        // ============ API ============
+        async function fetchUsers() {
+            try {
+                const res = await fetch('/api/users', { cache: 'no-store' });
+                if (!res.ok) throw new Error('GET failed: ' + res.status);
+                const data = await res.json();
+                state.users = Array.isArray(data.users) ? data.users : [];
+            } catch (err) {
+                console.error('fetchUsers', err);
+                state.users = [];
+                setFormMsg('Could not load GEMs (offline?). Form still works once we reconnect.', 'err');
+            }
+        }
+        async function postUser(nick, country, countryId) {
+            const res = await fetch('/api/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nick, country, countryId }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || ('HTTP ' + res.status));
+            }
+            return data;
+        }
+
+        // ============ MAP ============
+        const MAP_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+
+        async function loadMap() {
+            const res = await fetch(MAP_URL);
+            const topo = await res.json();
+            const featCol = topojson.feature(topo, topo.objects.countries);
+            const features = featCol.features.filter(f => f.properties && f.properties.name && f.properties.name !== 'Antarctica');
+
+            state.mapFeatures = features;
+            state.countries = features.map(f => ({ id: String(f.id), name: f.properties.name }))
+                                       .sort((a, b) => a.name.localeCompare(b.name));
+            for (const c of state.countries) {
+                state.countryById.set(c.id, c);
+                state.countryByName.set(c.name.toLowerCase(), c);
+            }
+
+            renderCountryDropdown();
+            renderMap(features);
+        }
+
+        function renderCountryDropdown() {
+            const sel = document.getElementById('country-select');
+            sel.innerHTML = '<option value="">— Select your country —</option>' +
+                state.countries.map(c => `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join('');
+            if (state.myCountryId && state.countryById.has(state.myCountryId)) {
+                sel.value = state.myCountryId;
+            }
+            document.getElementById('submit-btn').disabled = false;
+            setFormMsg('Pick a country, drop your nick, plant your gem.', 'info');
+        }
+
+        let zoomBehavior = null;
+        let zoomSvgSel = null;
+        let mapPath = null;
+        let markersGroup = null;
+
+        function renderMap(features) {
+            const wrap = document.getElementById('map-wrap');
+            const zoomControls = document.getElementById('zoom-controls');
+            const zoomHint = document.getElementById('zoom-hint');
+            const width = 1100;
+            const height = 560;
+
+            const projection = d3.geoNaturalEarth1()
+                .scale(210)
+                .translate([width / 2, height / 2 + 10]);
+            const path = d3.geoPath(projection);
+
+            const svg = d3.create('svg')
+                .attr('viewBox', `0 0 ${width} ${height}`)
+                .attr('preserveAspectRatio', 'xMidYMid meet');
+
+            const g = svg.append('g');
+
+            g.selectAll('path.country')
+                .data(features)
+                .join('path')
+                .attr('class', 'country')
+                .attr('d', path)
+                .attr('data-id', d => String(d.id))
+                .attr('data-name', d => d.properties.name)
+                .on('mouseenter', (event, d) => showTooltip(event, d))
+                .on('mousemove', (event, d) => positionTooltip(event))
+                .on('mouseleave', hideTooltip)
+                .on('click', (event, d) => openCountryModal(String(d.id)));
+
+            // Marker layer above country fills (rendered inside zoomable g so it scales with map)
+            markersGroup = g.append('g').attr('class', 'markers').attr('pointer-events', 'none');
+            mapPath = path;
+
+            // Zoom / pan
+            zoomBehavior = d3.zoom()
+                .scaleExtent([1, 12])
+                .translateExtent([[0, 0], [width, height]])
+                .on('start', () => svg.classed('dragging', true))
+                .on('zoom', (event) => {
+                    g.attr('transform', event.transform);
+                    const k = event.transform.k;
+                    // Counter-scale stroke so borders don't fatten when zoomed in
+                    g.selectAll('path.country').style('stroke-width', (0.4 / k));
+                    // Counter-scale marker dots so they stay readable at any zoom
+                    g.selectAll('circle.marker').each(function() {
+                        const base = +this.getAttribute('data-base-r') || 3;
+                        d3.select(this).attr('r', base / k);
+                    });
+                    g.selectAll('circle.marker').style('stroke-width', (1 / k));
+                    hideTooltip();
+                })
+                .on('end', () => svg.classed('dragging', false));
+
+            svg.call(zoomBehavior);
+            // Double-click zooms in (default), prevent triggering modal
+            svg.on('dblclick.zoom', null);
+            svg.on('dblclick', (event) => {
+                event.preventDefault();
+                zoomBehavior.scaleBy(svg.transition().duration(250), 1.8);
+            });
+
+            zoomSvgSel = svg;
+
+            wrap.innerHTML = '';
+            wrap.appendChild(svg.node());
+            // Reattach controls/hint (innerHTML wiped them)
+            wrap.appendChild(zoomControls);
+            wrap.appendChild(zoomHint);
+            zoomControls.style.display = 'flex';
+            zoomHint.style.display = 'block';
+
+            applyMapColors();
+        }
+
+        function setupZoomButtons() {
+            const inBtn = document.getElementById('zoom-in');
+            const outBtn = document.getElementById('zoom-out');
+            const resetBtn = document.getElementById('zoom-reset');
+            const zoomBy = (k) => {
+                if (!zoomBehavior || !zoomSvgSel) return;
+                zoomSvgSel.transition().duration(220).call(zoomBehavior.scaleBy, k);
+            };
+            inBtn.addEventListener('click', () => zoomBy(1.6));
+            outBtn.addEventListener('click', () => zoomBy(1 / 1.6));
+            resetBtn.addEventListener('click', () => {
+                if (!zoomBehavior || !zoomSvgSel) return;
+                zoomSvgSel.transition().duration(300).call(zoomBehavior.transform, d3.zoomIdentity);
+            });
+        }
+
+        function applyMapColors() {
+            if (!state.mapFeatures) return;
+            const counts = countUsersByCountry();
+            const max = Math.max(1, ...counts.values());
+
+            d3.selectAll('path.country').each(function(d) {
+                const id = String(d.id);
+                const c = counts.get(id) || 0;
+                const el = d3.select(this);
+                if (c === 0) {
+                    el.attr('fill', '#1a0a30').classed('has-users', false);
+                    el.style('filter', null);
+                } else {
+                    // intensity 0.2 .. 1
+                    const t = 0.2 + 0.8 * (Math.log(1 + c) / Math.log(1 + max));
+                    const color = d3.interpolateRgb('#3b1568', '#e9d5ff')(t);
+                    el.attr('fill', color).classed('has-users', true);
+                    el.style('filter', `drop-shadow(0 0 ${4 + 10 * t}px rgba(192, 132, 252, ${0.3 + 0.5 * t}))`);
+                }
+                el.classed('selected-self', state.myCountryId && id === state.myCountryId);
+            });
+
+            // Render marker dots so small countries (Israel, Lebanon, etc.) are visible too
+            if (markersGroup && mapPath) {
+                const currentZoom = (zoomSvgSel && d3.zoomTransform(zoomSvgSel.node()).k) || 1;
+                const markerData = state.mapFeatures
+                    .filter(f => counts.has(String(f.id)))
+                    .map(f => {
+                        const id = String(f.id);
+                        const c = counts.get(id);
+                        const centroid = mapPath.centroid(f);
+                        return { id, count: c, name: f.properties.name, cx: centroid[0], cy: centroid[1] };
+                    })
+                    .filter(m => Number.isFinite(m.cx) && Number.isFinite(m.cy));
+
+                markersGroup.selectAll('circle.marker')
+                    .data(markerData, d => d.id)
+                    .join(
+                        enter => enter.append('circle')
+                            .attr('class', 'marker')
+                            .attr('cx', d => d.cx)
+                            .attr('cy', d => d.cy),
+                        update => update
+                            .attr('cx', d => d.cx)
+                            .attr('cy', d => d.cy)
+                    )
+                    .attr('data-base-r', d => 2.6 + Math.min(4, Math.log(1 + d.count) * 1.6))
+                    .attr('r', function(d) { return (+this.getAttribute('data-base-r')) / currentZoom; })
+                    .attr('fill', '#e9d5ff')
+                    .attr('stroke', '#c084fc')
+                    .style('stroke-width', 1 / currentZoom)
+                    .style('filter', 'drop-shadow(0 0 6px rgba(192, 132, 252, 0.95))');
+            }
+        }
+
+        function countUsersByCountry() {
+            const m = new Map();
+            for (const u of state.users) {
+                if (!u.countryId) continue;
+                m.set(u.countryId, (m.get(u.countryId) || 0) + 1);
+            }
+            return m;
+        }
+
+        // ============ TOOLTIP ============
+        const tooltip = document.getElementById('map-tooltip');
+        const ttName = tooltip.querySelector('.tt-name');
+        const ttCount = tooltip.querySelector('.tt-count');
+        const ttUsers = tooltip.querySelector('.tt-users');
+        const ttMore = tooltip.querySelector('.tt-more');
+        const TT_MAX_USERS = 8;
+
+        function showTooltip(event, d) {
+            const users = state.users
+                .filter(u => String(u.countryId) === String(d.id))
+                .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            ttName.textContent = d.properties.name;
+            ttCount.textContent = users.length === 0
+                ? 'no GEMs yet'
+                : (users.length === 1 ? '1 GEM' : users.length + ' GEMs');
+
+            if (users.length === 0) {
+                ttUsers.innerHTML = '';
+                ttMore.textContent = '';
+            } else {
+                const visible = users.slice(0, TT_MAX_USERS);
+                ttUsers.innerHTML = visible
+                    .map(u => `<div class="tt-user">${escapeHTML(u.nick)}</div>`)
+                    .join('');
+                const hidden = users.length - visible.length;
+                ttMore.textContent = hidden > 0 ? ('+' + hidden + ' more · click for all') : '';
+            }
+            tooltip.classList.add('visible');
+            positionTooltip(event);
+        }
+        function positionTooltip(event) {
+            if (!tooltip.classList.contains('visible')) return;
+            const pad = 14;
+            const rect = tooltip.getBoundingClientRect();
+            let x = event.clientX + 18;
+            let y = event.clientY + 18;
+            if (x + rect.width + pad > window.innerWidth) {
+                x = event.clientX - rect.width - 18;
+            }
+            if (y + rect.height + pad > window.innerHeight) {
+                y = event.clientY - rect.height - 18;
+            }
+            if (x < pad) x = pad;
+            if (y < pad) y = pad;
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+        function hideTooltip() {
+            tooltip.classList.remove('visible');
+        }
+
+        // ============ MODAL ============
+        const modalBack = document.getElementById('modal-back');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        modalBack.addEventListener('click', (e) => { if (e.target === modalBack) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        function openCountryModal(countryId) {
+            const country = state.countryById.get(countryId);
+            const name = country ? country.name : 'Unknown';
+            const users = state.users
+                .filter(u => String(u.countryId) === String(countryId))
+                .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            modalTitle.textContent = name;
+            if (users.length === 0) {
+                modalBody.innerHTML = '<div class="empty">No GEMs from here yet.<br>Be the first.</div>';
+            } else {
+                modalBody.innerHTML = users.map(u => `
+                    <div class="user-row">
+                        <div class="user-avatar">${escapeHTML(initialsOf(u.nick))}</div>
+                        <div class="user-nick">${escapeHTML(u.nick)}</div>
+                    </div>
+                `).join('');
+            }
+            modalBack.classList.add('visible');
+        }
+        function closeModal() {
+            modalBack.classList.remove('visible');
+        }
+
+        // ============ RANKING ============
+        function renderRanking() {
+            const counts = countUsersByCountry();
+            const list = [];
+            for (const [id, count] of counts.entries()) {
+                const c = state.countryById.get(id);
+                list.push({ id, name: c ? c.name : ('#' + id), count });
+            }
+            list.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+            const board = document.getElementById('ranking-board');
+            if (list.length === 0) {
+                board.innerHTML = '<div class="rank-empty">No GEMs yet — be the first to plant a flag.</div>';
+                return;
+            }
+            const max = list[0].count;
+            board.innerHTML = list.map((row, i) => {
+                const rankCls = i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : '';
+                const pct = Math.round((row.count / max) * 100);
+                return `
+                    <div class="rank-row ${rankCls}" data-id="${row.id}">
+                        <div class="rank-num">${i + 1}</div>
+                        <div class="rank-country">${escapeHTML(row.name)}</div>
+                        <div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div>
+                        <div class="rank-count">${row.count}</div>
+                    </div>
+                `;
+            }).join('');
+
+            board.querySelectorAll('.rank-row').forEach(el => {
+                el.addEventListener('click', () => openCountryModal(el.dataset.id));
+            });
+        }
+
+        function renderStats() {
+            const counts = countUsersByCountry();
+            document.getElementById('stat-users').textContent = state.users.length;
+            document.getElementById('stat-countries').textContent = counts.size;
+            let topName = '—';
+            let topCount = 0;
+            for (const [id, c] of counts.entries()) {
+                if (c > topCount) {
+                    topCount = c;
+                    const country = state.countryById.get(id);
+                    topName = country ? country.name : '—';
+                }
+            }
+            document.getElementById('stat-top').textContent = topName === '—' ? '—' : abbreviate(topName);
+        }
+        function abbreviate(s) {
+            if (s.length <= 10) return s;
+            return s.slice(0, 9) + '…';
+        }
+
+        // ============ FORM ============
+        const form = document.getElementById('join-form');
+        const nickInput = document.getElementById('nick-input');
+        const countrySelect = document.getElementById('country-select');
+        const submitBtn = document.getElementById('submit-btn');
+        const formMsg = document.getElementById('form-msg');
+
+        if (state.myNick) nickInput.value = state.myNick;
+
+        function setFormMsg(text, cls) {
+            formMsg.textContent = text || '';
+            formMsg.className = 'form-msg ' + (cls || 'info');
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nick = nickInput.value.trim();
+            const countryId = countrySelect.value;
+            const country = state.countryById.get(countryId);
+            if (!nick) { setFormMsg('Pick a nickname first.', 'err'); return; }
+            if (!country) { setFormMsg('Pick a country first.', 'err'); return; }
+
+            submitBtn.disabled = true;
+            setFormMsg('Sending you into the cosmos…', 'info');
+
+            try {
+                await postUser(nick, country.name, country.id);
+                localStorage.setItem('gem_my_nick', nick);
+                localStorage.setItem('gem_my_country', country.id);
+                state.myNick = nick;
+                state.myCountryId = country.id;
+                setFormMsg(`✦ ${nick} planted on ${country.name} ✦`, 'ok');
+                await fetchUsers();
+                applyMapColors();
+                renderRanking();
+                renderStats();
+            } catch (err) {
+                const msg = String(err.message || err);
+                if (msg.includes('nick_taken')) {
+                    setFormMsg('That nickname is already a GEM. Pick another.', 'err');
+                } else {
+                    setFormMsg('Error: ' + msg, 'err');
+                }
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // ============ UTILS ============
+        function escapeHTML(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function initialsOf(nick) {
+            const s = String(nick || '').trim();
+            if (!s) return '?';
+            const parts = s.split(/\s+/);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return s.slice(0, 2).toUpperCase();
+        }
+
+        // ============ BOOT ============
+        (async () => {
+            await Promise.all([loadMap(), fetchUsers()]);
+            setupZoomButtons();
+            applyMapColors();
+            renderRanking();
+            renderStats();
+        })();
+    })();
+    </script>
+</body>
+</html>
